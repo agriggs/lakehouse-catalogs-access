@@ -19,7 +19,7 @@ def get_spark_session(catalog_url, catalog, token):
         .master("local[*]") \
         .config("spark.jars.packages", f"{unity_jars},{azure_storage_jars}") \
         .config("spark.sql.extensions", "io.delta.sql.DeltaSparkSessionExtension") \
-        .config("spark.sql.catalog.spark_catalog", "io.unitycatalog.spark.UCSingleCatalog") \
+        .config("spark.sql.catalog.spark_catalog", "org.apache.spark.sql.delta.catalog.DeltaCatalog") \
         .config(f"spark.sql.catalog.{catalog}", "io.unitycatalog.spark.UCSingleCatalog") \
         .config(f"spark.sql.catalog.{catalog}.uri", catalog_url) \
         .config(f"spark.sql.catalog.{catalog}.token", token) \
@@ -29,10 +29,10 @@ def get_spark_session(catalog_url, catalog, token):
     return spark
 
 
-# from _env import *
+from _env import *
 
-# catalog = oss_unity_catalog
-# catalog_url = oss_unity_catalog_url
-# token = oss_unity_catalog_admin_token
+catalog = databricks_unity_catalog_url
+catalog_url = databricks_unity_catalog_url
+token = databricks_unity_catalog_token
 
-# spark = get_spark_session(catalog_url, catalog, token)
+spark = get_spark_session(catalog_url, catalog, token)
