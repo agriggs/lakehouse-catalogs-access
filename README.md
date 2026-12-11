@@ -14,8 +14,6 @@ If on an enterprise network that uses intercept certificates, need to update the
 
 Follow instructions here: https://learn.microsoft.com/en-us/azure/databricks/external-access/admin
 
-## 
-
 ## REST APIs
 
 Used Postman to test but can also use curl. Example curl command for self hosted catalog
