@@ -13,7 +13,7 @@ databricks_unity_catalog_token = ""
 # Name of the catalog.
 databricks_unity_catalog = ""
 # Name of the schema within the catalog.
-databricks_unity_catalog_schema = "govcontracting"
+databricks_unity_catalog_schema = ""
 
 # TODO: Test OSS Unity Catalog configuration.
 oss_unity_catalog_url = ""
