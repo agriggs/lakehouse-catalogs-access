@@ -8,10 +8,13 @@ databricks_cloud = "azure"
 # Databricks workspace URL, without a path: the Unity Catalog client adds /api/2.1/unity-catalog itself.
 # e.g. https://adb-1234567890123456.7.azuredatabricks.net
 databricks_unity_catalog_url = ""
-# Name of the catalog.
-databricks_unity_catalog = ""
 # Token is obtained in code through Databricks CLI, but can also provide here for longer HTTP Access Token.
 databricks_unity_catalog_token = ""
+
+# Name of the catalog.
+databricks_unity_catalog = ""
+# Name of the schema within the catalog.
+databricks_unity_catalog_schema = "govcontracting"
 
 # Databricks CLI profile to use for authentication.
 databricks_cli_profile = ""
