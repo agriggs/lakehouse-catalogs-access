@@ -3,12 +3,14 @@ oss_unity_catalog = ""
 oss_unity_catalog_admin_token = ""
 
 # Databricks Unity Catalog configuration.
-# Catalog URL for the Databricks Unity Catalog. 
-# <dabricks_workspace_url>/api/2.0/unity-catalog
+# Cloud the Databricks workspace runs on: "azure" or "aws".
+databricks_cloud = "azure"
+# Databricks workspace URL, without a path: the Unity Catalog client adds /api/2.1/unity-catalog itself.
+# e.g. https://adb-1234567890123456.7.azuredatabricks.net
 databricks_unity_catalog_url = ""
 # Name of the catalog.
 databricks_unity_catalog = ""
-# Token is obtained in code but can also provide here for testing.
+# Token is obtained in code through Databricks CLI, but can also provide here for longer HTTP Access Token.
 databricks_unity_catalog_token = ""
 
 # Databricks CLI profile to use for authentication.

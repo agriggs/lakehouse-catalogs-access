@@ -68,7 +68,7 @@ keytool -list -v --trustcacerts -cacerts -storepass changeit -alias <root-cert-n
 Before running the notebooks, create `_env.py` file updating the `sample_env.py` items
 
 - [OSS Unity Catalog](./unity_catalog_oss.ipynb)
-- [Databricks Unity Catalog (Azure)](./unity_catalog_databricks_az.ipynb)
+- [Databricks Unity Catalog](./unity_catalog_databricks.ipynb) (Azure or AWS, set by `databricks_cloud` in `_env.py`)
 
 Both the notebooks use [spark_config.py](./spark_config.py) to create Spark Session
 

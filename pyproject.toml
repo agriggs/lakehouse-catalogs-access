@@ -5,3 +5,8 @@ requires-python = ">=3.10"
 dependencies = [
     "pyspark==4.0.*",
 ]
+
+[dependency-groups]
+dev = [
+    "ipykernel>=7.3.0",
+]
