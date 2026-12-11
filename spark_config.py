@@ -1,19 +1,28 @@
 import logging
+from importlib.metadata import version
 
+import pyspark
 from pyspark.sql import SparkSession
 
 logger = logging.getLogger(__name__)
 
-# Spark 4.0 is Scala 2.13 only; Hadoop connectors must match PySpark's bundled Hadoop (3.4.1)
+# Versions of pyspark and delta-spark come from pyproject.toml, so the jars below always match them.
+# Maven jars that have no Python package are pinned here.
+SPARK_MINOR = ".".join(pyspark.__version__.split(".")[:2])  # e.g. "4.2"
+DELTA_VERSION = version("delta-spark")
+UNITY_CATALOG_SPARK_VERSION = "0.4.1"
+HADOOP_VERSION = "3.5.0"  # must match the hadoop-client-*.jar bundled in pyspark/jars
+
+# Spark 4.x is Scala 2.13 only
 BASE_PACKAGES = [
-    "io.delta:delta-spark_2.13:4.0.0",
-    "io.unitycatalog:unitycatalog-spark_2.13:0.3.1",
+    f"io.delta:delta-spark_{SPARK_MINOR}_2.13:{DELTA_VERSION}",
+    f"io.unitycatalog:unitycatalog-spark_2.13:{UNITY_CATALOG_SPARK_VERSION}",
 ]
 
 # Storage connectors used to read table files with the credentials Unity Catalog vends
 CLOUD_PACKAGES = {
-    "azure": ["org.apache.hadoop:hadoop-azure:3.4.1"],  # abfss://
-    "aws": ["org.apache.hadoop:hadoop-aws:3.4.1"],      # s3:// (pulls in the ~560 MB AWS SDK bundle on first run)
+    "azure": [f"org.apache.hadoop:hadoop-azure:{HADOOP_VERSION}"],  # abfss://
+    "aws": [f"org.apache.hadoop:hadoop-aws:{HADOOP_VERSION}"],      # s3:// (pulls in the ~560 MB AWS SDK bundle on first run)
 }
 
 
