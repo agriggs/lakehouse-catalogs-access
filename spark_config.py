@@ -8,10 +8,10 @@ logger = logging.getLogger(__name__)
 
 # Versions of pyspark and delta-spark come from pyproject.toml, so the jars below always match them.
 # Maven jars that have no Python package are pinned here.
-SPARK_MINOR = ".".join(pyspark.__version__.split(".")[:2])  # e.g. "4.2"
+SPARK_MINOR = ".".join(pyspark.__version__.split(".")[:2])  # e.g. "4.1"
 DELTA_VERSION = version("delta-spark")
 UNITY_CATALOG_SPARK_VERSION = "0.4.1"
-HADOOP_VERSION = "3.5.0"  # must match the hadoop-client-*.jar bundled in pyspark/jars
+HADOOP_VERSION = "3.4.2"  # must match the hadoop-client-*.jar bundled in pyspark/jars
 
 # Spark 4.x is Scala 2.13 only
 BASE_PACKAGES = [

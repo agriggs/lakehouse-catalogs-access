@@ -6,9 +6,9 @@ from spark_config import get_spark_session
 from databricks_cli import get_databricks_token
 
 # Configuration
-catalog = databricks_unity_catalog
 catalog_url = databricks_unity_catalog_url
-schema_name = "govcontracting"
+catalog = databricks_unity_catalog
+schema_name = databricks_unity_catalog_schema
 table_name = "awards_details"
 
 
@@ -24,7 +24,7 @@ def main():
 
     try:
         # Read the Delta table from Unity Catalog
-        full_name = f"{catalog}.{schema_name}.{table_name}"
+        full_name = f"`{catalog}`.`{schema_name}`.`{table_name}`"
         logger.info(f"Reading Delta table: {full_name}")
         df = spark.read.table(full_name)
 
