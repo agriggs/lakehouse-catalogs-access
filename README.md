@@ -55,7 +55,7 @@ If on an enterprise network that uses intercept certificates, need to update Jav
 
 Example commands for adding the certs, on Windows run from Command Prompt as Admin
 ```
-keytool -import -trustcacerts -cacerts -storepass changeit -alias <root-cert-name> -file <root-cert-file>.pem
+keytool -import -trustcacerts -cacerts -storepass changeit -alias <root-cert-name> -file <root-cert-file>
 ```
 
 Verify the certs are in the trusted store
