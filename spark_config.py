@@ -10,13 +10,13 @@ logger = logging.getLogger(__name__)
 # Maven jars that have no Python package are pinned here.
 SPARK_MINOR = ".".join(pyspark.__version__.split(".")[:2])  # e.g. "4.1"
 DELTA_VERSION = version("delta-spark")
-UNITY_CATALOG_SPARK_VERSION = "0.4.1"
-HADOOP_VERSION = "3.4.1"  # must match the hadoop-client-*.jar bundled in pyspark/jars
+UNITY_CATALOG_SPARK_VERSION = "0.8.0"
+HADOOP_VERSION = "3.4.2"  # must match the hadoop-client-*.jar bundled in pyspark/jars
 
 # Spark 4.x is Scala 2.13 only
 BASE_PACKAGES = [
     f"io.delta:delta-spark_{SPARK_MINOR}_2.13:{DELTA_VERSION}",
-    f"io.unitycatalog:unitycatalog-spark_2.13:{UNITY_CATALOG_SPARK_VERSION}",
+    f"io.unitycatalog:unitycatalog-spark_{SPARK_MINOR}_2.13:{UNITY_CATALOG_SPARK_VERSION}",  # per-Spark-version artifact since UC 0.5.0
 ]
 
 # Storage connectors used to read table files with the credentials Unity Catalog vends
@@ -37,7 +37,7 @@ def get_spark_session(catalog_url, catalog, token, cloud=None):
     :return: A configured Spark session.
     """
 
-    if cloud is not None and cloud not in CLOUD_PACKAGES:
+    if cloud != "" and cloud not in CLOUD_PACKAGES:
         raise ValueError(f"cloud must be one of {list(CLOUD_PACKAGES)} or None, got {cloud!r}")
 
     packages = ",".join(BASE_PACKAGES + CLOUD_PACKAGES.get(cloud, []))
