@@ -13,7 +13,7 @@ logger = logging.getLogger(__name__)
 SPARK_MINOR = ".".join(pyspark.__version__.split(".")[:2])  # e.g. "4.1"
 DELTA_VERSION = version("delta-spark")
 UNITY_CATALOG_SPARK_VERSION = "0.8.0"
-HADOOP_VERSION = "3.5.0"  # must match the hadoop-client-*.jar bundled: ls .venv/lib/site-packages/pyspark/jars/hadoop-client-*.jar
+HADOOP_VERSION = "3.4.2"  # must match the hadoop-client-*.jar bundled: ls .venv/lib/site-packages/pyspark/jars/hadoop-client-*.jar
 
 # Spark 4.x is Scala 2.13 only
 BASE_PACKAGES = [

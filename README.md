@@ -63,6 +63,16 @@ Both use a Microsoft Entra token for the `https://storage.azure.com/` audience, 
 az login
 ```
 
+For user without an Azure Subscription
+```
+az login --allow-no-subscriptions  
+```
+
+To use pure browser login
+```
+az login --use-device-code
+```
+
 Set the `fabric_*` values in `_env.py` (see `sample_env.py`). `fabric_tenant` is only needed when your account is in more than one tenant; `fabric_onelake_token` overrides the Azure CLI token.
 
 `get_onelake_spark_session` sets `AZURE_TOKEN_CREDENTIALS=AzureCliCredential` (unless already set) so Iceberg's Azure reader uses the `az login` account. Without it, a machine running the Azure Arc agent tries the Arc managed identity first, which fails for non-admin users. Spark's JVM reads the variable when it starts, so if a Spark session was already running, restart the kernel.
