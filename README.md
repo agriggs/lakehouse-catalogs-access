@@ -1,4 +1,8 @@
-# Unity Catalog Demos
+# Lakehouse Catalog Access
+
+Demonstrate how Spark client is used to access Databricks Unity Catalog and Microsoft Fabric OneLake.
+
+TODO: Test and update the OSS version of Unity Catalog but not a priority.
 
 ## Spark Client
 
