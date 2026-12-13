@@ -1,4 +1,4 @@
-# Lakehouse Catalog Access
+# Lakehouse Catalogs
 
 Demonstrate how Spark client is used to access Databricks Unity Catalog and Microsoft Fabric OneLake.
 
